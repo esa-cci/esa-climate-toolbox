@@ -164,6 +164,8 @@ def dataset_to_lakes_datatree(
 
     Restrictions can be made using the parameters ``lakes`` to select a subset of
     lakes from the dataframe and ``region`` to only consider lakes in a spatial region.
+    To get an overview about lakes that may be retrieved, consider the function
+    :meth:`get_lakes_df`.
 
     :param ds: Dataset to split into regional subsets.
     :param lakes: If provided, only these lakes are considered when
@@ -245,3 +247,22 @@ def _path_component(value, column: str, row_index) -> str:
             f'{component!r} at index {row_index!r}.'
         )
     return component
+
+
+def get_lakes_df(full: bool = False) -> gpd.GeoDataFrame:
+    """
+    Retrieves the GeoDatFrame that contains the lakes defined in the LAKES CCI project.
+    Column 'name' contains the commonly used lake's name,
+    'short_name' an identifier (useful for lakes without name).
+
+    :param full: Whether all columns of the dataframe shall be returned.
+        Default is False.
+    :return: The GeoDataFrame containing names and geometries of lakes in the LAKES CCI project.
+    """
+    with importlib.resources.path(
+            "esa_climate_toolbox.ops.data.lakes", "lakes_simplified_v2.shp"
+    ) as p:
+        regions = _read_regions(regions=None, vector_path=p)
+        if not full:
+            return regions[["short_name", "name", "geometry"]]
+        return regions
