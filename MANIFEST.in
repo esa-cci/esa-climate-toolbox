@@ -1,5 +1,10 @@
 include esa_climate_toolbox/ds/data/stores.yml
 include esa_climate_toolbox/functions/country_data/countries.geojson
 include esa_climate_toolbox/functions/country_data/README.md
+include esa_climate_toolbox/ops/data/lakes/lakes_simplified_v2.cpg
+include esa_climate_toolbox/ops/data/lakes/lakes_simplified_v2.dbf
+include esa_climate_toolbox/ops/data/lakes/lakes_simplified_v2.prj
+include esa_climate_toolbox/ops/data/lakes/lakes_simplified_v2.shp
+include esa_climate_toolbox/ops/data/lakes/lakes_simplified_v2.shx
 include esa_climate_toolbox/util/im/data/categorical_colorschemes.yml
 include esa_climate_toolbox/util/im/data/categorical_continuous_colorschemes.yml
