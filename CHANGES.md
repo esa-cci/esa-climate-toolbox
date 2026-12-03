@@ -1,5 +1,11 @@
 ## Changes in 1.7.3 (in development)
 
+### Operations
+ * Fixed operation `dataset_to_lakes_datatree` by adding necessary data
+
+### Enhancements
+ * Added function `get_lakes_df` to get overview of lakes of the LAKES CCI project
+
 ## Changes in 1.7.2
 
 ### Operations
