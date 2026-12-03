@@ -21,7 +21,6 @@
 
 import datetime
 import geopandas as gpd
-import logging
 from typing import Any
 from typing import Container
 from typing import Dict
@@ -53,7 +52,6 @@ from ..util.monitor import ChildMonitor
 from ..util.monitor import Monitor
 
 _DEFAULT_FILE_STORE_ID_PREFIX = 'local'
-_LOG = logging.getLogger('ect')
 _OUTPUT_STORE = None
 
 ECT_DATA_STORE_POOL = xcube_store.DataStorePool()
