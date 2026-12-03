@@ -10,7 +10,7 @@ import xarray as xr
 from shapely.geometry import box
 
 from esa_climate_toolbox.core.types import ValidationError
-from esa_climate_toolbox.ops.data_tree import dataset_to_datatree, dataset_to_lakes_datatree
+from esa_climate_toolbox.ops.data_tree import dataset_to_datatree, dataset_to_lakes_datatree, get_lakes_df
 
 
 class DatasetToLakesDatatreeTest(TestCase):
@@ -118,6 +118,26 @@ class DatasetToLakesDatatreeTest(TestCase):
             self.ds.sel(lat=slice(9.3, 9.), lon=slice(-80, -79.7)),
             tree['/North America/Panama'].to_dataset()
         )
+
+    def test_get_lakes_df(self):
+        lakes_df = get_lakes_df()
+        self.assertIsNotNone(lakes_df)
+        self.assertEqual(2024, len(lakes_df))
+        self.assertSetEqual({"short_name", "name", "geometry"}, set(lakes_df.columns))
+        self.assertIn("GLWD00000065", list(lakes_df["short_name"]))
+
+    def test_get_lakes_df_full(self):
+        lakes_df = get_lakes_df(full=True)
+        self.assertIsNotNone(lakes_df)
+        self.assertEqual(2024, len(lakes_df))
+        self.assertSetEqual({
+            "id", "short_name", "name", "lat_centre", "lon_centre", "country",
+            "MaxDist", "LatMinBox", "LatMaxBox", "LonMinBox", "LonMaxBox",
+            "lwl_data", "lwe_data", "lswt_data", "lic_data", "lwlr_data", "type",
+            "continent", "geometry"},
+            set(lakes_df.columns)
+        )
+        self.assertIn("GLWD00000065", list(lakes_df["short_name"]))
 
 class DatasetToDatatreeTest(TestCase):
 

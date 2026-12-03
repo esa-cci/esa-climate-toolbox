@@ -1,7 +1,12 @@
 ## Changes in 1.7.3 (in development)
 
 ### Operations
-  * Added `export_animated_gif` to export a data cube as animated gif.
+ * Added `export_animated_gif` to export a data cube as animated gif.
+ * Fixed operation `dataset_to_lakes_datatree` by adding necessary data 
+   [#60](https://github.com/esa-cci/esa-climate-toolbox/issues/60)
+
+### Enhancements
+ * Added function `get_lakes_df` to get overview of lakes of the LAKES CCI project
 
 ## Changes in 1.7.2
 
