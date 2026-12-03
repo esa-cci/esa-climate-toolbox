@@ -1,5 +1,9 @@
 ## Changes in 1.7.3 (in development)
 
+### Fixes
+  * Function `open_data` can now also be used to open data that comes as `geopandas.GeoDataFrame`
+    or `xarray.DataTree`
+
 ## Changes in 1.7.2
 
 ### Operations

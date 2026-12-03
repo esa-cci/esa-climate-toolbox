@@ -21,6 +21,7 @@
 
 import datetime
 import geopandas as gpd
+import logging
 from typing import Any
 from typing import Container
 from typing import Dict
@@ -52,6 +53,7 @@ from ..util.monitor import ChildMonitor
 from ..util.monitor import Monitor
 
 _DEFAULT_FILE_STORE_ID_PREFIX = 'local'
+_LOG = logging.getLogger('ect')
 _OUTPUT_STORE = None
 
 ECT_DATA_STORE_POOL = xcube_store.DataStorePool()
@@ -394,7 +396,8 @@ def open_data(dataset_id: str,
               var_names: VarNamesLike.TYPE = None,
               data_store_id: str = None,
               read_as_vectordatacube: bool = False,
-              monitor: Monitor = Monitor.NONE) -> Tuple[Any, str]:
+              monitor: Monitor = Monitor.NONE,
+              **open_args) -> Tuple[Any, str]:
     """
     Open a dataset from a data store.
 
@@ -412,6 +415,7 @@ def open_data(dataset_id: str,
         a "geometry" dimension, it will be attempted to read it as a
         vectordatacube in any case. Default is False.
     :param monitor: A progress monitor
+    :param open_args: Any other open parameters
     :return: A tuple consisting of a new dataset instance and its id
     """
     if not dataset_id:
@@ -426,14 +430,10 @@ def open_data(dataset_id: str,
                 f"No data store found that contains the ID '{dataset_id}'"
             )
 
-    data_type = None
     potential_data_types = data_store.get_data_types_for_data(dataset_id)
-    for potential_data_type in potential_data_types:
-        if xcube_store.DATASET_TYPE.is_super_type_of(potential_data_type):
-            data_type = potential_data_type
-            break
-    if data_type is None:
-        raise ValidationError(f"Could not open '{dataset_id}' as dataset.")
+    if not potential_data_types:
+        raise ValidationError(f"No data types available for '{dataset_id}'.")
+    data_type = potential_data_types[0]
     openers = data_store.get_data_opener_ids(dataset_id, data_type)
     if len(openers) == 0:
         raise DataAccessError(f'Could not find an opener for "{dataset_id}".')
@@ -443,8 +443,7 @@ def open_data(dataset_id: str,
     subset_work = 0
 
     open_schema = data_store.get_open_data_params_schema(dataset_id, opener_id)
-    open_args = {}
-
+    open_schema.validate_instance(open_args)
     subset_args = {}
     if var_names:
         var_names_list = VarNamesLike.convert(var_names)
