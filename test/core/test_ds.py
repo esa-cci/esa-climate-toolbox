@@ -14,7 +14,6 @@ from unittest import skipIf
 
 from xcube.core.new import new_cube
 from xcube.core.store import DataStore
-import xcube.util.jsonschema
 
 from esa_climate_toolbox.constants import ECT_STORE_ID
 from esa_climate_toolbox.constants import ECT_KC_STORE_ID
