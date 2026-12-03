@@ -1,5 +1,8 @@
 ## Changes in 1.7.3 (in development)
 
+### Operations
+  * Added `export_animated_gif` to export a data cube as animated gif.
+
 ### Fixes
   * Function `open_data` can now also be used to open data that comes as `geopandas.GeoDataFrame`
     or `xarray.DataTree`
