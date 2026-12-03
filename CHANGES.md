@@ -5,7 +5,7 @@
 
 ### Fixes
   * Function `open_data` can now also be used to open data that comes as `geopandas.GeoDataFrame`
-    or `xarray.DataTree`
+    or `xarray.DataTree` [#61](https://github.com/esa-cci/esa-climate-toolbox/issues/61)
 
 ## Changes in 1.7.2
 
