@@ -1,6 +1,7 @@
 ## Changes in 1.7.3 (in development)
 
 ### Operations
+  * Added `export_animated_gif` to export a data cube as animated gif.
  * Fixed operation `dataset_to_lakes_datatree` by adding necessary data
 
 ### Enhancements
