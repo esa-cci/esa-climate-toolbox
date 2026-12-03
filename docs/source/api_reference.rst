@@ -79,6 +79,13 @@ Region
 
 .. autofunction:: esa_climate_toolbox.functions.regions.mask_dataset_by_regions
 
+.. _lakes:
+
+Lakes
+-----
+
+.. autofunction:: esa_climate_toolbox.ops.datatree.get_lakes_df
+
 
 Operations
 ==========

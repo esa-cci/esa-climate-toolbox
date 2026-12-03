@@ -165,7 +165,7 @@ def dataset_to_lakes_datatree(
     Restrictions can be made using the parameters ``lakes`` to select a subset of
     lakes from the dataframe and ``region`` to only consider lakes in a spatial region.
     To get an overview about lakes that may be retrieved, consider the function
-    :meth:`get_lakes_df`.
+    :meth:`esa_climate_toolbox.ops.datatree.get_lakes_df`.
 
     :param ds: Dataset to split into regional subsets.
     :param lakes: If provided, only these lakes are considered when
