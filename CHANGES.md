@@ -1,4 +1,4 @@
-## Changes in 1.7.3 (in development)
+## Changes in 1.8 (in development)
 
 ### Operations
  * Added `export_animated_gif` to export a data cube as animated gif.
