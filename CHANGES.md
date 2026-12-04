@@ -11,6 +11,7 @@
 ### Fixes
   * Function `open_data` can now also be used to open data provided as `geopandas.GeoDataFrame`
     or `xarray.DataTree` [#61](https://github.com/esa-cci/esa-climate-toolbox/issues/61)
+  * Fixed function `output_animation` to use Windows-compatible file path separators and names
 
 ## Changes in 1.7.2
 
