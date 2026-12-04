@@ -1,5 +1,5 @@
 import itertools
-import geopandas as gpd
+import jsonschema.exceptions
 import numpy as np
 import os
 import pandas as pd
@@ -455,3 +455,30 @@ class WriteTest(unittest.TestCase):
         vdc_2 = open_data(data_id, data_store_id=self.local_store_id)
 
         self.assertIsNotNone(vdc_2)
+
+
+class OpenTest(unittest.TestCase):
+
+    @skipIf(os.environ.get('ECT_DISABLE_WEB_TESTS', '1') == '1',
+            'ECT_DISABLE_WEB_TESTS = 1')
+    def test_open_data_geodataframe(self):
+        data_id = "esacci.AEROSOL.satellite-orbit-frequency.L2P.AER_PRODUCTS.AATSR.Envisat.ADV.2-31.r1"
+        gdf, gdf_id = open_data(data_id, time_range=("2002-07-25", "2002-07-25"))
+        self.assertIsNotNone(gdf)
+        self.assertEqual(193900, len(gdf))
+        self.assertEqual(data_id, gdf_id)
+
+    @skipIf(os.environ.get('ECT_DISABLE_WEB_TESTS', '1') == '1',
+            'ECT_DISABLE_WEB_TESTS = 1')
+    def test_open_data_datatree(self):
+        data_id = "esacci.VEGETATION.5-days.L3S.VP_PRODUCTS.Végétation-P.PROBA-V.MERGED.v1-0.r1"
+        dt, dt_id = open_data(data_id, place_names=["site_00013_AU_HOW"])
+        self.assertIsNotNone(dt)
+        self.assertEqual(data_id, dt_id)
+
+    @skipIf(os.environ.get('ECT_DISABLE_WEB_TESTS', '1') == '1',
+            'ECT_DISABLE_WEB_TESTS = 1')
+    def test_open_data_non_supported_open_params(self):
+        with self.assertRaises(jsonschema.exceptions.ValidationError) as ve:
+            data_id = "esacci.WATERVAPOUR.mon.L3S.TCWV.multi-sensor.multi-platform.TCWV_land_05deg.4-2.r1"
+            open_data(data_id, garbage="in")
