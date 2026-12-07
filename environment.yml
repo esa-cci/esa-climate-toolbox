@@ -1,4 +1,4 @@
-name: cci-meta-ccidev
+name: ect
 channels:
   - conda-forge
 dependencies:
@@ -11,18 +11,19 @@ dependencies:
   - geopandas >= 0.14
   - matplotlib-base
   - numcodecs
-  - numpy
+  - numpy >=2
   - numba > 0.35
   - pandas <3
   - pillow >=9
   - pyproj
   - python-dateutil
+  - scikit-learn
   - shapely
   - simplekml
   - six
-  - xarray
+  - xarray < 2026.04
   - xcube >= 1.12.0
-  - xcube-cci >= 0.13
+  - xcube-cci >= 0.13.0
   - zarr <3  # until we can ensure zarr 3 compatibility
   # Test libs
   - pytest

@@ -11,22 +11,25 @@ dependencies:
   - geopandas >= 0.14
   - matplotlib-base
   - numcodecs
-  - numpy
+  - numpy >=2
   - numba > 0.35
-  - pandas
+  - pandas <3
   - pillow >=9
   - pyproj
   - python-dateutil
+  - scikit-learn
   - shapely
+  - simplekml
   - six
-  - xarray
-  - xcube >= 1.8.0
-  - xcube-cci >= 0.11.1
+  - xarray < 2026.04
+  - xcube >= 1.12.0
+  - xcube-cci >= 0.13.0
   - zarr <3  # until we can ensure zarr 3 compatibility
   # For Jupyterlab
   - jupyterlab
   - jupyterlab-geojson
   # RTD specials
+  - pip
   - pip:
       - sphinx
       - sphinx_rtd_theme

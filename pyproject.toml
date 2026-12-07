@@ -41,11 +41,13 @@ dependencies = [
     "pyproj",
     "python-dateutil",
     "shapely",
+    "scikit-learn",
     "simplekml",
     "six",
-    "xarray",
+    "xarray<2026.04",
     "xcube-core>=1.12.0",
     "xcube-cci>=0.13.0",
+    "zarr<3",
 ]
 
 [project.optional-dependencies]
